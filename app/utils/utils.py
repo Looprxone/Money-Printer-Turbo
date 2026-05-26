@@ -204,10 +204,15 @@ def split_string_by_punctuations(s):
     return result
 
 
-def md5(text):
+def stable_hash(text):
     import hashlib
 
-    return hashlib.md5(text.encode("utf-8")).hexdigest()
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def md5(text):
+    # Kept for compatibility with existing imports; new cache IDs use SHA-256.
+    return stable_hash(text)
 
 
 def get_system_locale():
